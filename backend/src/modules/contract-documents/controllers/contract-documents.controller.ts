@@ -103,10 +103,89 @@ export class ContractDocumentsController {
     );
   }
 
+  @Post(':documentId/new-version')
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: './uploads/contracts',
+
+        filename: (_req, file, callback) => {
+          const uniqueName =
+            Date.now() +
+            '-' +
+            Math.round(Math.random() * 1e9);
+
+          callback(
+            null,
+
+            `${uniqueName}${extname(file.originalname)}`,
+          );
+        },
+      }),
+
+      limits: {
+        fileSize: 10 * 1024 * 1024,
+      },
+
+      fileFilter: (_req, file, callback) => {
+        const allowedMimeTypes = [
+          'application/pdf',
+        ];
+
+        if (
+          !allowedMimeTypes.includes(file.mimetype)
+        ) {
+          return callback(
+            new BadRequestException(
+              'Only PDF files are allowed',
+            ),
+
+            false,
+          );
+        }
+
+        callback(null, true);
+      },
+    }),
+  )
+  uploadNewVersion(
+    @Param('documentId') documentId: string,
+
+    @CurrentUser() user: JwtPayload,
+
+    @UploadedFile() file: Express.Multer.File,
+
+    @Body()
+    createContractDocumentDto: CreateContractDocumentDto,
+  ) {
+    return this.contractDocumentsService.uploadNewVersion(
+      documentId,
+
+      user.sub,
+
+      {
+        ...createContractDocumentDto,
+
+        fileName: file?.filename,
+
+        filePath: file?.path,
+      },
+    );
+  }
+
   @Get()
   findAll(@Param('projectId') projectId: string) {
     return this.contractDocumentsService.getProjectDocuments(
       projectId,
+    );
+  }
+
+  @Get(':documentId/history')
+  getDocumentHistory(
+    @Param('documentId') documentId: string,
+  ) {
+    return this.contractDocumentsService.getDocumentHistory(
+      documentId,
     );
   }
 }

@@ -54,10 +54,134 @@ export class ContractDocumentsService {
     });
   }
 
+  async uploadNewVersion(
+    documentId: string,
+
+    userId: string,
+
+    createContractDocumentDto: CreateContractDocumentDto,
+  ) {
+    const originalDocument =
+      await this.prisma.contractDocument.findUnique({
+        where: {
+          id: documentId,
+        },
+      });
+
+    if (!originalDocument) {
+      throw new NotFoundException(
+        'Original document not found',
+      );
+    }
+
+    const nextVersion =
+      originalDocument.version + 1;
+
+    return this.prisma.contractDocument.create({
+      data: {
+        title: createContractDocumentDto.title,
+
+        description:
+          createContractDocumentDto.description,
+
+        type: createContractDocumentDto.type,
+
+        fileName: createContractDocumentDto.fileName,
+
+        filePath: createContractDocumentDto.filePath,
+
+        projectId: originalDocument.projectId,
+
+        createdById: userId,
+
+        version: nextVersion,
+
+        parentDocumentId:
+          originalDocument.parentDocumentId ??
+          originalDocument.id,
+      },
+
+      include: {
+        createdBy: true,
+
+        project: true,
+
+        parentDocument: true,
+      },
+    });
+  }
+
   async getProjectDocuments(projectId: string) {
+    const documents =
+      await this.prisma.contractDocument.findMany({
+        where: {
+          projectId,
+        },
+
+        include: {
+          createdBy: true,
+        },
+
+        orderBy: {
+          createdAt: 'desc',
+        },
+      });
+
+    const latestDocumentsMap = new Map();
+
+    for (const document of documents) {
+      const rootDocumentId =
+        document.parentDocumentId ?? document.id;
+
+      const existingDocument =
+        latestDocumentsMap.get(rootDocumentId);
+
+      if (
+        !existingDocument ||
+        document.version >
+          existingDocument.version
+      ) {
+        latestDocumentsMap.set(
+          rootDocumentId,
+
+          document,
+        );
+      }
+    }
+
+    return Array.from(
+      latestDocumentsMap.values(),
+    );
+  }
+
+  async getDocumentHistory(documentId: string) {
+    const document =
+      await this.prisma.contractDocument.findUnique({
+        where: {
+          id: documentId,
+        },
+      });
+
+    if (!document) {
+      throw new NotFoundException(
+        'Document not found',
+      );
+    }
+
+    const rootDocumentId =
+      document.parentDocumentId ?? document.id;
+
     return this.prisma.contractDocument.findMany({
       where: {
-        projectId,
+        OR: [
+          {
+            id: rootDocumentId,
+          },
+
+          {
+            parentDocumentId: rootDocumentId,
+          },
+        ],
       },
 
       include: {
@@ -65,7 +189,7 @@ export class ContractDocumentsService {
       },
 
       orderBy: {
-        createdAt: 'desc',
+        version: 'asc',
       },
     });
   }

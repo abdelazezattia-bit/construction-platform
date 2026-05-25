@@ -117,6 +117,8 @@ model ContractDocument {
 
   version     Int      @default(1)
 
+  parentDocumentId String?
+
   projectId   String
 
   createdById String
@@ -128,4 +130,8 @@ model ContractDocument {
   project   Project @relation(fields: [projectId], references: [id])
 
   createdBy User @relation(fields: [createdById], references: [id])
+
+  parentDocument ContractDocument? @relation("DocumentVersions", fields: [parentDocumentId], references: [id])
+
+  versions ContractDocument[] @relation("DocumentVersions")
 }
