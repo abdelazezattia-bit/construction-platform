@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -51,6 +52,30 @@ export class ContractDocumentsController {
           );
         },
       }),
+
+      limits: {
+        fileSize: 10 * 1024 * 1024,
+      },
+
+      fileFilter: (_req, file, callback) => {
+        const allowedMimeTypes = [
+          'application/pdf',
+        ];
+
+        if (
+          !allowedMimeTypes.includes(file.mimetype)
+        ) {
+          return callback(
+            new BadRequestException(
+              'Only PDF files are allowed',
+            ),
+
+            false,
+          );
+        }
+
+        callback(null, true);
+      },
     }),
   )
   create(
