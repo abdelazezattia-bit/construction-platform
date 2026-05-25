@@ -4,8 +4,16 @@ import {
   Get,
   Param,
   Post,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
+
+import { FileInterceptor } from '@nestjs/platform-express';
+
+import { diskStorage } from 'multer';
+
+import { extname } from 'path';
 
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 
@@ -25,10 +33,32 @@ export class ContractDocumentsController {
   ) {}
 
   @Post()
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: './uploads/contracts',
+
+        filename: (_req, file, callback) => {
+          const uniqueName =
+            Date.now() +
+            '-' +
+            Math.round(Math.random() * 1e9);
+
+          callback(
+            null,
+
+            `${uniqueName}${extname(file.originalname)}`,
+          );
+        },
+      }),
+    }),
+  )
   create(
     @Param('projectId') projectId: string,
 
     @CurrentUser() user: JwtPayload,
+
+    @UploadedFile() file: Express.Multer.File,
 
     @Body()
     createContractDocumentDto: CreateContractDocumentDto,
@@ -38,7 +68,13 @@ export class ContractDocumentsController {
 
       user.sub,
 
-      createContractDocumentDto,
+      {
+        ...createContractDocumentDto,
+
+        fileName: file?.filename,
+
+        filePath: file?.path,
+      },
     );
   }
 
