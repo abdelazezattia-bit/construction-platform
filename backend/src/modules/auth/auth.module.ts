@@ -4,7 +4,10 @@ import { JwtModule } from '@nestjs/jwt';
 import { PrismaModule } from '../../../src/prisma/prisma.module';
 
 import { AuthController } from './controllers/auth.controller';
+
 import { AuthService } from './services/auth.service';
+
+import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
   imports: [
@@ -23,6 +26,6 @@ import { AuthService } from './services/auth.service';
 
   controllers: [AuthController],
 
-  providers: [AuthService],
+  providers: [AuthService, JwtStrategy],
 })
 export class AuthModule {}
