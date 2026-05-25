@@ -1,8 +1,13 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 
 import { PrismaService } from '../../../prisma/prisma.service';
 
 import { CreateProjectDto } from '../dto/create-project.dto';
+
+import { AddProjectMemberDto } from '../dto/add-project-member.dto';
 
 @Injectable()
 export class ProjectsService {
@@ -48,5 +53,62 @@ export class ProjectsService {
     }
 
     return project;
+  }
+
+  async addMember(
+    projectId: string,
+    addProjectMemberDto: AddProjectMemberDto,
+  ) {
+    const project = await this.prisma.project.findUnique({
+      where: {
+        id: projectId,
+      },
+    });
+
+    if (!project) {
+      throw new NotFoundException('Project not found');
+    }
+
+    const user = await this.prisma.user.findUnique({
+      where: {
+        id: addProjectMemberDto.userId,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return this.prisma.projectMember.create({
+      data: {
+        projectId,
+
+        userId: addProjectMemberDto.userId,
+
+        projectRole: addProjectMemberDto.role,
+      },
+
+      include: {
+        user: true,
+
+        project: true,
+      },
+    });
+  }
+
+  async getProjectMembers(projectId: string) {
+    return this.prisma.projectMember.findMany({
+      where: {
+        projectId,
+      },
+
+      include: {
+        user: true,
+      },
+
+      orderBy: {
+        assignedAt: 'desc',
+      },
+    });
   }
 }
