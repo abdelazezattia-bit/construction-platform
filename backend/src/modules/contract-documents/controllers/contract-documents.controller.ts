@@ -16,23 +16,51 @@ import { diskStorage } from 'multer';
 
 import { extname } from 'path';
 
+import {
+  ProjectRole,
+  UserRole,
+} from '@prisma/client';
+
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
+
+import { RolesGuard } from '../../auth/guards/roles.guard';
+
+import { Roles } from '../../auth/decorators/roles.decorator';
 
 import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 
 import { JwtPayload } from '../../auth/types/jwt-payload.type';
 
+import { ProjectMemberGuard } from '../../projects/guards/project-member.guard';
+
+import { ProjectRolesGuard } from '../../projects/guards/project-roles.guard';
+
+import { ProjectRoles } from '../../projects/decorators/project-roles.decorator';
+
 import { CreateContractDocumentDto } from '../dto/create-contract-document.dto';
 
 import { ContractDocumentsService } from '../services/contract-documents.service';
 
-@UseGuards(JwtAuthGuard)
+@UseGuards(
+  JwtAuthGuard,
+  ProjectMemberGuard,
+  RolesGuard,
+  ProjectRolesGuard,
+)
 @Controller('projects/:projectId/contract-documents')
 export class ContractDocumentsController {
   constructor(
     private readonly contractDocumentsService: ContractDocumentsService,
   ) {}
 
+  @Roles(
+    UserRole.ADMIN,
+    UserRole.EMPLOYEE,
+  )
+  @ProjectRoles(
+    ProjectRole.PROJECT_MANAGER,
+    ProjectRole.TECHNICAL_OFFICE,
+  )
   @Post()
   @UseInterceptors(
     FileInterceptor('file', {
@@ -47,7 +75,6 @@ export class ContractDocumentsController {
 
           callback(
             null,
-
             `${uniqueName}${extname(file.originalname)}`,
           );
         },
@@ -63,13 +90,14 @@ export class ContractDocumentsController {
         ];
 
         if (
-          !allowedMimeTypes.includes(file.mimetype)
+          !allowedMimeTypes.includes(
+            file.mimetype,
+          )
         ) {
           return callback(
             new BadRequestException(
               'Only PDF files are allowed',
             ),
-
             false,
           );
         }
@@ -90,9 +118,7 @@ export class ContractDocumentsController {
   ) {
     return this.contractDocumentsService.create(
       projectId,
-
       user.sub,
-
       {
         ...createContractDocumentDto,
 
@@ -103,6 +129,14 @@ export class ContractDocumentsController {
     );
   }
 
+  @Roles(
+    UserRole.ADMIN,
+    UserRole.EMPLOYEE,
+  )
+  @ProjectRoles(
+    ProjectRole.PROJECT_MANAGER,
+    ProjectRole.TECHNICAL_OFFICE,
+  )
   @Post(':documentId/new-version')
   @UseInterceptors(
     FileInterceptor('file', {
@@ -117,7 +151,6 @@ export class ContractDocumentsController {
 
           callback(
             null,
-
             `${uniqueName}${extname(file.originalname)}`,
           );
         },
@@ -133,13 +166,14 @@ export class ContractDocumentsController {
         ];
 
         if (
-          !allowedMimeTypes.includes(file.mimetype)
+          !allowedMimeTypes.includes(
+            file.mimetype,
+          )
         ) {
           return callback(
             new BadRequestException(
               'Only PDF files are allowed',
             ),
-
             false,
           );
         }
@@ -160,9 +194,7 @@ export class ContractDocumentsController {
   ) {
     return this.contractDocumentsService.uploadNewVersion(
       documentId,
-
       user.sub,
-
       {
         ...createContractDocumentDto,
 
@@ -174,7 +206,9 @@ export class ContractDocumentsController {
   }
 
   @Get()
-  findAll(@Param('projectId') projectId: string) {
+  findAll(
+    @Param('projectId') projectId: string,
+  ) {
     return this.contractDocumentsService.getProjectDocuments(
       projectId,
     );

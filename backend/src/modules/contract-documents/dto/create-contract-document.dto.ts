@@ -1,15 +1,18 @@
 import {
+  IsArray,
   IsEnum,
   IsOptional,
   IsString,
-  MinLength,
 } from 'class-validator';
 
-import { ContractDocumentType } from '@prisma/client';
+import {
+  ContractDocumentType,
+  Discipline,
+  DocumentCategory,
+} from '@prisma/client';
 
 export class CreateContractDocumentDto {
   @IsString()
-  @MinLength(3)
   title!: string;
 
   @IsOptional()
@@ -18,6 +21,26 @@ export class CreateContractDocumentDto {
 
   @IsEnum(ContractDocumentType)
   type!: ContractDocumentType;
+
+  @IsOptional()
+  @IsEnum(DocumentCategory)
+  category?: DocumentCategory;
+
+  @IsOptional()
+  @IsEnum(Discipline)
+  discipline?: Discipline;
+
+  @IsOptional()
+  @IsString()
+  documentNumber?: string;
+
+  @IsOptional()
+  @IsString()
+  revisionLabel?: string;
+
+  @IsOptional()
+  @IsArray()
+  tags?: string[];
 
   @IsOptional()
   @IsString()

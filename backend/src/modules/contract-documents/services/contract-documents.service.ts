@@ -9,7 +9,9 @@ import { CreateContractDocumentDto } from '../dto/create-contract-document.dto';
 
 @Injectable()
 export class ContractDocumentsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+  ) {}
 
   async create(
     projectId: string,
@@ -18,28 +20,51 @@ export class ContractDocumentsService {
 
     createContractDocumentDto: CreateContractDocumentDto,
   ) {
-    const project = await this.prisma.project.findUnique({
-      where: {
-        id: projectId,
-      },
-    });
+    const project =
+      await this.prisma.project.findUnique({
+        where: {
+          id: projectId,
+        },
+      });
 
     if (!project) {
-      throw new NotFoundException('Project not found');
+      throw new NotFoundException(
+        'Project not found',
+      );
     }
 
     return this.prisma.contractDocument.create({
       data: {
-        title: createContractDocumentDto.title,
+        title:
+          createContractDocumentDto.title,
 
         description:
           createContractDocumentDto.description,
 
-        type: createContractDocumentDto.type,
+        type:
+          createContractDocumentDto.type,
 
-        fileName: createContractDocumentDto.fileName,
+        category:
+          createContractDocumentDto.category,
 
-        filePath: createContractDocumentDto.filePath,
+        discipline:
+          createContractDocumentDto.discipline,
+
+        documentNumber:
+          createContractDocumentDto.documentNumber,
+
+        revisionLabel:
+          createContractDocumentDto.revisionLabel,
+
+        tags:
+          createContractDocumentDto.tags ??
+          [],
+
+        fileName:
+          createContractDocumentDto.fileName,
+
+        filePath:
+          createContractDocumentDto.filePath,
 
         projectId,
 
@@ -74,31 +99,76 @@ export class ContractDocumentsService {
       );
     }
 
+    const rootDocumentId =
+      originalDocument.parentDocumentId ??
+      originalDocument.id;
+
+    const latestVersionDocument =
+      await this.prisma.contractDocument.findFirst({
+        where: {
+          OR: [
+            {
+              id: rootDocumentId,
+            },
+
+            {
+              parentDocumentId:
+                rootDocumentId,
+            },
+          ],
+        },
+
+        orderBy: {
+          version: 'desc',
+        },
+      });
+
     const nextVersion =
-      originalDocument.version + 1;
+      (latestVersionDocument?.version ?? 1) +
+      1;
 
     return this.prisma.contractDocument.create({
       data: {
-        title: createContractDocumentDto.title,
+        title:
+          createContractDocumentDto.title,
 
         description:
           createContractDocumentDto.description,
 
-        type: createContractDocumentDto.type,
+        type:
+          createContractDocumentDto.type,
 
-        fileName: createContractDocumentDto.fileName,
+        category:
+          createContractDocumentDto.category,
 
-        filePath: createContractDocumentDto.filePath,
+        discipline:
+          createContractDocumentDto.discipline,
 
-        projectId: originalDocument.projectId,
+        documentNumber:
+          createContractDocumentDto.documentNumber,
+
+        revisionLabel:
+          createContractDocumentDto.revisionLabel,
+
+        tags:
+          createContractDocumentDto.tags ??
+          [],
+
+        fileName:
+          createContractDocumentDto.fileName,
+
+        filePath:
+          createContractDocumentDto.filePath,
+
+        projectId:
+          originalDocument.projectId,
 
         createdById: userId,
 
         version: nextVersion,
 
         parentDocumentId:
-          originalDocument.parentDocumentId ??
-          originalDocument.id,
+          rootDocumentId,
       },
 
       include: {
@@ -111,7 +181,9 @@ export class ContractDocumentsService {
     });
   }
 
-  async getProjectDocuments(projectId: string) {
+  async getProjectDocuments(
+    projectId: string,
+  ) {
     const documents =
       await this.prisma.contractDocument.findMany({
         where: {
@@ -131,10 +203,13 @@ export class ContractDocumentsService {
 
     for (const document of documents) {
       const rootDocumentId =
-        document.parentDocumentId ?? document.id;
+        document.parentDocumentId ??
+        document.id;
 
       const existingDocument =
-        latestDocumentsMap.get(rootDocumentId);
+        latestDocumentsMap.get(
+          rootDocumentId,
+        );
 
       if (
         !existingDocument ||
@@ -143,7 +218,6 @@ export class ContractDocumentsService {
       ) {
         latestDocumentsMap.set(
           rootDocumentId,
-
           document,
         );
       }
@@ -154,7 +228,9 @@ export class ContractDocumentsService {
     );
   }
 
-  async getDocumentHistory(documentId: string) {
+  async getDocumentHistory(
+    documentId: string,
+  ) {
     const document =
       await this.prisma.contractDocument.findUnique({
         where: {
@@ -169,7 +245,8 @@ export class ContractDocumentsService {
     }
 
     const rootDocumentId =
-      document.parentDocumentId ?? document.id;
+      document.parentDocumentId ??
+      document.id;
 
     return this.prisma.contractDocument.findMany({
       where: {
@@ -179,7 +256,8 @@ export class ContractDocumentsService {
           },
 
           {
-            parentDocumentId: rootDocumentId,
+            parentDocumentId:
+              rootDocumentId,
           },
         ],
       },

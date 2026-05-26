@@ -4,134 +4,210 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-
-  url = env("DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
 
 enum UserRole {
   ADMIN
-  ENGINEER
-  VIEWER
+  EMPLOYEE
+}
 
+enum ProjectRole {
   PROJECT_MANAGER
   TECHNICAL_OFFICE
   SITE_ENGINEER
   QA_QC
   PROCUREMENT
   PLANNER
+  VIEWER
 }
 
 enum ProjectStatus {
   PLANNING
-  ACTIVE
-  ON_HOLD
+  IN_PROGRESS
   COMPLETED
-  CANCELLED
+  ON_HOLD
 }
 
 enum ContractDocumentType {
   CONTRACT
+  DRAWING
   BOQ
   SPECIFICATION
-  DRAWING
-  METHOD_STATEMENT
+  REPORT
   OTHER
 }
 
+enum DocumentCategory {
+  CONTRACTS
+  DRAWINGS
+  REPORTS
+  BOQ
+  SPECIFICATIONS
+  TECHNICAL_SUBMITTALS
+  MATERIALS
+  OTHER
+}
+
+enum Discipline {
+  CIVIL
+  ARCHITECTURAL
+  ELECTRICAL
+  MECHANICAL
+  PLUMBING
+  HVAC
+  STRUCTURAL
+  GENERAL
+}
+
+enum ActivityType {
+  DOCUMENT_CREATED
+  DOCUMENT_UPDATED
+  DOCUMENT_VERSION_CREATED
+  PROJECT_CREATED
+  MEMBER_ADDED
+}
+
 model User {
-  id        String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  fullName  String
+  fullName String
 
-  email     String   @unique
+  email String @unique
 
-  password  String
+  password String
 
-  role      UserRole
+  role UserRole @default(EMPLOYEE)
+
+  jobTitle String?
+
+  department String?
+
+  phone String?
+
+  employeeCode String?
+
+  avatar String?
+
+  isActive Boolean @default(true)
 
   createdAt DateTime @default(now())
 
   updatedAt DateTime @updatedAt
 
-  projectMembers ProjectMember[]
+  projectMemberships ProjectMember[]
 
-  contractDocuments ContractDocument[]
+  createdDocuments ContractDocument[] @relation("CreatedDocuments")
+
+  activityLogs ActivityLog[]
 }
 
 model Project {
-  id          String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  name        String
+  name String
 
-  code        String   @unique
+  code String @unique
 
   description String?
 
-  status      ProjectStatus @default(PLANNING)
+  status ProjectStatus @default(PLANNING)
 
-  startDate   DateTime?
+  startDate DateTime
 
-  endDate     DateTime?
+  endDate DateTime?
 
-  progress    Float @default(0)
+  progress Int @default(0)
 
-  createdAt   DateTime @default(now())
+  createdAt DateTime @default(now())
 
-  updatedAt   DateTime @updatedAt
+  updatedAt DateTime @updatedAt
 
   members ProjectMember[]
 
   contractDocuments ContractDocument[]
+
+  activityLogs ActivityLog[]
 }
 
 model ProjectMember {
-  id          String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  userId      String
+  userId String
 
-  projectId   String
+  projectId String
 
-  projectRole String
+  projectRole ProjectRole
 
-  assignedAt  DateTime @default(now())
+  assignedAt DateTime @default(now())
 
-  user        User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 
-  project     Project  @relation(fields: [projectId], references: [id])
+  project Project @relation(fields: [projectId], references: [id])
 
   @@unique([userId, projectId])
 }
 
 model ContractDocument {
-  id          String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  title       String
+  title String
 
   description String?
 
-  type        ContractDocumentType
+  type ContractDocumentType
 
-  fileName    String?
+  category DocumentCategory?
 
-  filePath    String?
+  discipline Discipline?
 
-  version     Int      @default(1)
+  documentNumber String?
+
+  revisionLabel String?
+
+  tags String[]
+
+  fileName String?
+
+  filePath String?
+
+  version Int @default(1)
 
   parentDocumentId String?
 
-  projectId   String
+  projectId String
 
   createdById String
 
-  createdAt   DateTime @default(now())
+  createdAt DateTime @default(now())
 
-  updatedAt   DateTime @updatedAt
+  updatedAt DateTime @updatedAt
 
-  project   Project @relation(fields: [projectId], references: [id])
+  project Project @relation(fields: [projectId], references: [id])
 
-  createdBy User @relation(fields: [createdById], references: [id])
+  createdBy User @relation("CreatedDocuments", fields: [createdById], references: [id])
 
   parentDocument ContractDocument? @relation("DocumentVersions", fields: [parentDocumentId], references: [id])
 
   versions ContractDocument[] @relation("DocumentVersions")
+}
+
+model ActivityLog {
+  id String @id @default(uuid())
+
+  type ActivityType
+
+  description String
+
+  metadata Json?
+
+  userId String
+
+  projectId String?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  project Project? @relation(fields: [projectId], references: [id])
 }

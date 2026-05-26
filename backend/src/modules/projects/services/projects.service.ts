@@ -1,7 +1,10 @@
 import {
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+
+import { Prisma } from '@prisma/client';
 
 import { PrismaService } from '../../../prisma/prisma.service';
 
@@ -11,26 +14,47 @@ import { AddProjectMemberDto } from '../dto/add-project-member.dto';
 
 @Injectable()
 export class ProjectsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+  ) {}
 
-  async create(createProjectDto: CreateProjectDto) {
-    return this.prisma.project.create({
-      data: {
-        name: createProjectDto.name,
+  async create(
+    createProjectDto: CreateProjectDto,
+  ) {
+    try {
+      return await this.prisma.project.create({
+        data: {
+          name: createProjectDto.name,
 
-        code: createProjectDto.code,
+          code: createProjectDto.code,
 
-        description: createProjectDto.description,
+          description:
+            createProjectDto.description,
 
-        startDate: createProjectDto.startDate
-          ? new Date(createProjectDto.startDate)
-          : undefined,
+          startDate: new Date(
+            createProjectDto.startDate,
+          ),
 
-        endDate: createProjectDto.endDate
-          ? new Date(createProjectDto.endDate)
-          : undefined,
-      },
-    });
+          endDate: createProjectDto.endDate
+            ? new Date(
+                createProjectDto.endDate,
+              )
+            : null,
+        },
+      });
+    } catch (error) {
+      if (
+        error instanceof
+          Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'Project code already exists',
+        );
+      }
+
+      throw error;
+    }
   }
 
   async findAll() {
@@ -41,15 +65,28 @@ export class ProjectsService {
     });
   }
 
-  async findOne(projectId: string) {
-    const project = await this.prisma.project.findUnique({
-      where: {
-        id: projectId,
-      },
-    });
+  async findOne(id: string) {
+    const project =
+      await this.prisma.project.findUnique({
+        where: {
+          id,
+        },
+
+        include: {
+          members: {
+            include: {
+              user: true,
+            },
+          },
+
+          contractDocuments: true,
+        },
+      });
 
     if (!project) {
-      throw new NotFoundException('Project not found');
+      throw new NotFoundException(
+        'Project not found',
+      );
     }
 
     return project;
@@ -57,35 +94,62 @@ export class ProjectsService {
 
   async addMember(
     projectId: string,
+
     addProjectMemberDto: AddProjectMemberDto,
   ) {
-    const project = await this.prisma.project.findUnique({
-      where: {
-        id: projectId,
-      },
-    });
+    const project =
+      await this.prisma.project.findUnique({
+        where: {
+          id: projectId,
+        },
+      });
 
     if (!project) {
-      throw new NotFoundException('Project not found');
+      throw new NotFoundException(
+        'Project not found',
+      );
     }
 
-    const user = await this.prisma.user.findUnique({
-      where: {
-        id: addProjectMemberDto.userId,
-      },
-    });
+    const user =
+      await this.prisma.user.findUnique({
+        where: {
+          id: addProjectMemberDto.userId,
+        },
+      });
 
     if (!user) {
-      throw new NotFoundException('User not found');
+      throw new NotFoundException(
+        'User not found',
+      );
+    }
+
+    const existingMembership =
+      await this.prisma.projectMember.findUnique({
+        where: {
+          userId_projectId: {
+            userId:
+              addProjectMemberDto.userId,
+
+            projectId,
+          },
+        },
+      });
+
+    if (existingMembership) {
+      throw new ConflictException(
+        'User is already a member of this project',
+      );
     }
 
     return this.prisma.projectMember.create({
       data: {
+        userId:
+          addProjectMemberDto.userId,
+
         projectId,
 
-        userId: addProjectMemberDto.userId,
-
-        projectRole: addProjectMemberDto.role,
+        projectRole:
+          addProjectMemberDto.projectRole,
       },
 
       include: {
@@ -96,7 +160,22 @@ export class ProjectsService {
     });
   }
 
-  async getProjectMembers(projectId: string) {
+  async getProjectMembers(
+    projectId: string,
+  ) {
+    const project =
+      await this.prisma.project.findUnique({
+        where: {
+          id: projectId,
+        },
+      });
+
+    if (!project) {
+      throw new NotFoundException(
+        'Project not found',
+      );
+    }
+
     return this.prisma.projectMember.findMany({
       where: {
         projectId,
