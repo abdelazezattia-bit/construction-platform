@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Socket Test</title>
+  </head>
+
+  <body>
+    <h1>Socket.IO Private Rooms Test</h1>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+    <script>
+      const USER_ID =
+        '744a2aee-f769-427e-a382-6e2845376dc8';
+
+      const socket = io(
+        'http://localhost:3000',
+      );
+
+      socket.on('connect', () => {
+        console.log(
+          'Connected:',
+          socket.id,
+        );
+
+        socket.emit('join', USER_ID);
+      });
+
+      socket.on('notification', (data) => {
+        console.log(
+          'Private Notification:',
+          data,
+        );
+      });
+    </script>
+  </body>
+</html>

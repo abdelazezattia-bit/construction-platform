@@ -1,0 +1,83 @@
+# RELEASE NOTES
+
+## STATUS
+Draft
+
+---
+
+## PURPOSE
+
+TODO
+
+---
+
+## CURRENT STATE
+
+TODO
+
+---
+
+## ARCHITECTURE
+
+TODO
+
+---
+
+## IMPLEMENTATION DETAILS
+
+TODO
+
+---
+
+## IMPORTANT DECISIONS
+
+TODO
+
+---
+
+## KNOWN ISSUES
+
+TODO
+
+---
+
+## FUTURE PLANS
+
+TODO
+
+---
+
+## NOTES
+
+TODO
+
+---
+
+## LAST UPDATED
+
+2026-05-28 02:19:27
+
+---
+
+## REFERENCES
+
+TODO
+
+---
+
+## WORKFLOW NOTES
+
+TODO
+
+---
+
+## TECHNICAL NOTES
+
+TODO
+
+---
+
+## BUSINESS NOTES
+
+TODO
+

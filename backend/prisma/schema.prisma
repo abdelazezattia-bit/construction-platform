@@ -12,60 +12,348 @@ enum UserRole {
   EMPLOYEE
 }
 
+enum ProjectStatus {
+  PLANNING
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+}
+
 enum ProjectRole {
   PROJECT_MANAGER
   TECHNICAL_OFFICE
   SITE_ENGINEER
-  QA_QC
   PROCUREMENT
+  QA_QC
   PLANNER
+  COST_CONTROL
+  CONTRACTS
+  ACCOUNTANT
+  ACCOUNTS_MANAGER
   VIEWER
-}
-
-enum ProjectStatus {
-  PLANNING
-  IN_PROGRESS
-  COMPLETED
-  ON_HOLD
 }
 
 enum ContractDocumentType {
   CONTRACT
-  DRAWING
-  BOQ
-  SPECIFICATION
+  SHOP_DRAWING
+  MATERIAL_SUBMITTAL
+  METHOD_STATEMENT
+  RFI
   REPORT
   OTHER
 }
 
 enum DocumentCategory {
+  ELECTRICAL
+  MECHANICAL
+  CIVIL
+  ARCHITECTURAL
+  STRUCTURAL
+  PROCUREMENT
   CONTRACTS
-  DRAWINGS
-  REPORTS
-  BOQ
-  SPECIFICATIONS
-  TECHNICAL_SUBMITTALS
-  MATERIALS
-  OTHER
+  GENERAL
 }
 
 enum Discipline {
-  CIVIL
-  ARCHITECTURAL
   ELECTRICAL
   MECHANICAL
-  PLUMBING
-  HVAC
+  CIVIL
+  ARCHITECTURAL
   STRUCTURAL
   GENERAL
 }
 
-enum ActivityType {
+enum TaskStatus {
+  OPEN
+  IN_PROGRESS
+  BLOCKED
+  COMPLETED
+  CANCELLED
+  ON_HOLD
+}
+
+enum DocumentStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  APPROVED_WITH_COMMENTS
+  REJECTED
+  REVISE_AND_RESUBMIT
+  CLOSED
+}
+
+enum MIRStatus {
+  PENDING_INSPECTION
+  INSPECTED
+  APPROVED
+  REJECTED
+  CLOSED
+}
+
+enum WIRStatus {
+  REQUESTED
+  INSPECTED
+  APPROVED
+  REJECTED
+  CLOSED
+}
+
+enum ItpStatus {
+  DRAFT
+  ACTIVE
+  CLOSED
+}
+
+enum NcrSeverity {
+  MINOR
+  MAJOR
+  CRITICAL
+}
+
+enum NcrStatus {
+  OPEN
+  CORRECTIVE_ACTION_PROPOSED
+  CLOSED
+}
+
+enum PunchItemPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum PunchItemStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum ChecklistStatus {
+  DRAFT
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  ISSUED
+  DELIVERED
+  CLOSED
+}
+
+enum ProcurementRequestStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  RFQ_IN_PROGRESS
+  ORDERED
+  CLOSED
+}
+
+enum RFQStatus {
+  DRAFT
+  SENT
+  CLOSED
+}
+
+enum QuotationStatus {
+  PENDING
+  RECEIVED
+  SELECTED
+  REJECTED
+}
+
+// Whether a supplier bids on works (Contractor) or supplies
+// materials/goods (Supplier) — each carries its own trade in
+// `specialization`.
+enum SupplierType {
+  CONTRACTOR
+  SUPPLIER
+}
+
+// Which of a supplier's standing legal/banking documents an
+// uploaded file represents, so the supplier record can serve as a
+// complete vendor database rather than a plain attachment list.
+enum SupplierDocumentType {
+  COMMERCIAL_REGISTRATION
+  VAT_CERTIFICATE
+  NATIONAL_ADDRESS
+  IBAN_CERTIFICATE
+  OTHER
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TaskDepartment {
+  SITE
+  TECHNICAL_OFFICE
+  PROCUREMENT
+  CONTRACTS
+  COST_CONTROL
+  PLANNING
+  ESTIMATION
+  QA_QC
+  HSE
+  FINANCE
+  HR
+  IT
+  GENERAL
+}
+
+enum ActivityAction {
+  TASK_CREATED
+  TASK_STATUS_CHANGED
+  TASK_COMMENT_ADDED
+  TASK_ATTACHMENT_UPLOADED
   DOCUMENT_CREATED
-  DOCUMENT_UPDATED
   DOCUMENT_VERSION_CREATED
-  PROJECT_CREATED
-  MEMBER_ADDED
+}
+
+enum NotificationType {
+  TASK_ASSIGNED
+  TASK_STATUS_UPDATED
+  TASK_COMMENT_ADDED
+  TASK_ATTACHMENT_UPLOADED
+}
+
+enum WorkflowStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  APPROVED_WITH_COMMENTS
+  REJECTED
+  REVISE_AND_RESUBMIT
+  CLOSED
+}
+
+enum WorkflowAction {
+  CREATE
+  SUBMIT
+  REVIEW
+  APPROVE
+  APPROVE_WITH_COMMENTS
+  REJECT
+  REQUEST_REVISION
+  CLOSE
+  REOPEN
+}
+
+enum ApprovalDecision {
+  PENDING
+  APPROVED
+  APPROVED_WITH_COMMENTS
+  REJECTED
+  REVISION_REQUIRED
+}
+
+enum RevisionFileType {
+  PDF
+  DWG
+  IFC
+  XLSX
+  IMAGE
+  CALCULATION
+  REFERENCE
+  OTHER
+}
+
+// Which stage of a document's life a file belongs to.
+enum FileUploadPurpose {
+  SUBMITTED // the original submission
+  APPROVED_RETURNED // the reviewer/consultant's approved or stamped-back copy
+  REVISED // a later, revised copy
+  REFERENCE // a supporting reference document
+  OTHER
+}
+
+enum SubmissionPackageStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  CLOSED
+}
+
+enum EngineeringActivityAction {
+  DRAWING_CREATED
+  REVISION_CREATED
+  REVISION_SUBMITTED
+  REVISION_APPROVED
+  REVISION_REJECTED
+  COMMENT_ADDED
+  FILE_UPLOADED
+  WORKFLOW_REOPENED
+}
+
+enum MilestoneStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  DELAYED
+}
+
+enum RFIStatus {
+  OPEN
+  ANSWERED
+  CLOSED
+}
+
+// How a cost is loaded into the budget:
+// - DIRECT: charged straight to a Bill of Quantities (BOQ) line item
+// - INDIRECT: site-level overheads (general conditions)
+// - HEAD_OFFICE: corporate / G&A overheads carried by head office
+enum CostClassification {
+  DIRECT
+  INDIRECT
+  HEAD_OFFICE
+}
+
+// Site-level indirect / general-conditions cost categories
+enum IndirectCostCategory {
+  SALARIES_WAGES
+  ACCOMMODATION
+  INSURANCE
+  VISA_SPONSORSHIP
+  SITE_PURCHASES
+  CATERING
+  FUEL_VEHICLES
+  OFFICE_RENT
+  UTILITIES
+  // Added after reviewing a real project expense log where these
+  // recurring cost types were being lumped into OTHER — each was a
+  // genuinely distinct, substantial category once the real data
+  // was actually looked at (bank fees alone was 48 rows).
+  TRANSPORT_FREIGHT
+  BANK_CHARGES
+  SECURITY_SAFETY
+  TRAVEL
+  GOVERNMENT_FEES
+  COMMUNICATIONS
+  OFFICE_SUPPLIES
+  TESTING_INSPECTION
+  OFFICE_SITE_EQUIPMENT
+  OTHER
+}
+
+// Head office / G&A overhead cost categories
+enum HeadOfficeCostCategory {
+  HEAD_OFFICE_OVERHEAD
+  PENALTIES
+  RISK_CONTINGENCY
+  BANK_GUARANTEES
+  FINANCING_COSTS
+  OTHER
 }
 
 model User {
@@ -97,9 +385,85 @@ model User {
 
   projectMemberships ProjectMember[]
 
-  createdDocuments ContractDocument[] @relation("CreatedDocuments")
+  createdDocuments ContractDocument[]
+
+  createdTasks Task[] @relation("TaskCreatedBy")
+
+  assignedTasks Task[] @relation("TaskAssignedTo")
+
+  taskComments TaskComment[]
+
+  uploadedTaskAttachments TaskAttachment[]
 
   activityLogs ActivityLog[]
+
+  notifications Notification[]
+
+  createdShopDrawings ShopDrawing[] @relation("ShopDrawingCreatedBy")
+
+  submittedRevisions ShopDrawingRevision[] @relation("RevisionSubmittedBy")
+
+  uploadedRevisionFiles RevisionFile[] @relation("RevisionFileUploadedBy")
+
+  drawingComments DrawingComment[]
+
+  drawingApprovals DrawingApproval[] @relation("ApprovalReviewer")
+
+  engineeringActivityEntries EngineeringActivityLog[]
+
+  requestedMaterialInspections MaterialInspectionRequest[] @relation("MIRRequestedBy")
+
+  inspectedMaterialInspections MaterialInspectionRequest[] @relation("MIRInspectedBy")
+
+  requestedWorkInspections WorkInspectionRequest[] @relation("WIRRequestedBy")
+
+  inspectedWorkInspections WorkInspectionRequest[] @relation("WIRInspectedBy")
+
+  createdInspectionTestPlans InspectionTestPlan[]
+
+  raisedNCRs NonConformanceReport[] @relation("NCRRaisedBy")
+
+  assignedNCRs NonConformanceReport[] @relation("NCRAssignedTo")
+
+  closedNCRs NonConformanceReport[] @relation("NCRClosedBy")
+
+  raisedPunchItems PunchListItem[] @relation("PunchRaisedBy")
+
+  assignedPunchItems PunchListItem[] @relation("PunchAssignedTo")
+
+  closedPunchItems PunchListItem[] @relation("PunchClosedBy")
+
+  createdQualityChecklists QualityChecklist[]
+
+  requestedProcurementRequests ProcurementRequest[]
+
+  sentRFQs RFQ[]
+
+  createdPurchaseOrders PurchaseOrder[]
+
+  createdMilestones Milestone[]
+
+  createdBudgetLines BudgetLine[]
+
+  createdBoqItems BoqItem[]
+
+  askedRFIs RFI[] @relation("RFIAskedBy")
+
+  answeredRFIs RFI[] @relation("RFIAnsweredBy")
+
+  submittedMethodStatements MethodStatement[] @relation("MSSubmittedBy")
+
+  reviewedMethodStatements MethodStatement[] @relation("MSReviewedBy")
+
+  submittedDesignCalculations DesignCalculation[] @relation("DCSubmittedBy")
+
+  reviewedDesignCalculations DesignCalculation[] @relation("DCReviewedBy")
+
+  submittedMaterialSubmittals MaterialSubmittal[] @relation("MATSubmittedBy")
+
+  reviewedMaterialSubmittals MaterialSubmittal[] @relation("MATReviewedBy")
+
+  uploadedDocumentFiles DocumentFile[]
 }
 
 model Project {
@@ -119,6 +483,16 @@ model Project {
 
   progress Int @default(0)
 
+  contractValue Float?
+
+  location String?
+
+  ownerName String?
+
+  consultantName String?
+
+  mainContractorName String?
+
   createdAt DateTime @default(now())
 
   updatedAt DateTime @updatedAt
@@ -127,7 +501,47 @@ model Project {
 
   contractDocuments ContractDocument[]
 
+  tasks Task[]
+
   activityLogs ActivityLog[]
+
+  shopDrawings ShopDrawing[]
+
+  submissionPackages SubmissionPackage[]
+
+  engineeringActivityLogs EngineeringActivityLog[]
+
+  materialInspectionRequests MaterialInspectionRequest[]
+
+  workInspectionRequests WorkInspectionRequest[]
+
+  inspectionTestPlans InspectionTestPlan[]
+
+  nonConformanceReports NonConformanceReport[]
+
+  punchListItems PunchListItem[]
+
+  qualityChecklists QualityChecklist[]
+
+  procurementRequests ProcurementRequest[]
+
+  purchaseOrders PurchaseOrder[]
+
+  quotations Quotation[]
+
+  milestones Milestone[]
+
+  budgetLines BudgetLine[]
+
+  boqItems BoqItem[]
+
+  rfis RFI[]
+
+  methodStatements MethodStatement[]
+
+  designCalculations DesignCalculation[]
+
+  materialSubmittals MaterialSubmittal[]
 }
 
 model ProjectMember {
@@ -146,6 +560,8 @@ model ProjectMember {
   project Project @relation(fields: [projectId], references: [id])
 
   @@unique([userId, projectId])
+  @@index([projectId])
+  @@index([userId])
 }
 
 model ContractDocument {
@@ -167,9 +583,9 @@ model ContractDocument {
 
   tags String[]
 
-  fileName String?
+  fileName String
 
-  filePath String?
+  filePath String
 
   version Int @default(1)
 
@@ -183,31 +599,1404 @@ model ContractDocument {
 
   updatedAt DateTime @updatedAt
 
-  project Project @relation(fields: [projectId], references: [id])
-
-  createdBy User @relation("CreatedDocuments", fields: [createdById], references: [id])
-
   parentDocument ContractDocument? @relation("DocumentVersions", fields: [parentDocumentId], references: [id])
 
   versions ContractDocument[] @relation("DocumentVersions")
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  @@index([projectId])
+  @@index([parentDocumentId])
+  @@index([version])
+}
+
+model Task {
+  id String @id @default(uuid())
+
+  title String
+
+  description String?
+
+  status TaskStatus @default(OPEN)
+
+  priority TaskPriority @default(MEDIUM)
+
+  department TaskDepartment @default(GENERAL)
+
+  startDate DateTime?
+
+  dueDate DateTime?
+
+  completedAt DateTime?
+
+  projectId String
+
+  assignedToId String?
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  assignedTo User? @relation("TaskAssignedTo", fields: [assignedToId], references: [id])
+
+  createdBy User @relation("TaskCreatedBy", fields: [createdById], references: [id])
+
+  comments TaskComment[]
+
+  attachments TaskAttachment[]
+
+  @@index([projectId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([department])
+  @@index([priority])
+}
+
+model TaskComment {
+  id String @id @default(uuid())
+
+  content String
+
+  taskId String
+
+  userId String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  task Task @relation(fields: [taskId], references: [id])
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([taskId])
+  @@index([userId])
+}
+
+model TaskAttachment {
+  id String @id @default(uuid())
+
+  fileName String
+
+  filePath String
+
+  mimeType String
+
+  taskId String
+
+  uploadedById String
+
+  createdAt DateTime @default(now())
+
+  task Task @relation(fields: [taskId], references: [id])
+
+  uploadedBy User @relation(fields: [uploadedById], references: [id])
+
+  @@index([taskId])
+  @@index([uploadedById])
 }
 
 model ActivityLog {
   id String @id @default(uuid())
 
-  type ActivityType
+  action ActivityAction
 
   description String
 
-  metadata Json?
+  projectId String
 
   userId String
 
-  projectId String?
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([projectId])
+  @@index([userId])
+  @@index([action])
+}
+
+model Notification {
+  id String @id @default(uuid())
+
+  type NotificationType
+
+  title String
+
+  message String
+
+  isRead Boolean @default(false)
+
+  userId String
 
   createdAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id])
 
-  project Project? @relation(fields: [projectId], references: [id])
+  @@index([userId])
+  @@index([isRead])
+  @@index([type])
+}
+
+model ShopDrawing {
+  id String @id @default(uuid())
+
+  projectId String
+
+  drawingNumber String
+
+  title String
+
+  discipline Discipline
+
+  description String?
+
+  currentRevisionId String? @unique
+
+  currentStatus WorkflowStatus @default(DRAFT)
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deletedAt DateTime?
+
+  archivedAt DateTime?
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  createdBy User @relation("ShopDrawingCreatedBy", fields: [createdById], references: [id])
+
+  currentRevision ShopDrawingRevision? @relation("CurrentRevision", fields: [currentRevisionId], references: [id])
+
+  revisions ShopDrawingRevision[] @relation("DrawingRevisions")
+
+  comments DrawingComment[]
+
+  approvals DrawingApproval[]
+
+  workflowTransactions WorkflowTransaction[]
+
+  activityLogs EngineeringActivityLog[]
+
+  @@index([projectId])
+  @@index([drawingNumber])
+  @@index([discipline])
+  @@index([currentStatus])
+}
+
+model SubmissionPackage {
+  id String @id @default(uuid())
+
+  projectId String
+
+  packageNumber String
+
+  title String?
+
+  status SubmissionPackageStatus @default(DRAFT)
+
+  submittedById String?
+
+  submittedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deletedAt DateTime?
+
+  archivedAt DateTime?
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  revisions ShopDrawingRevision[]
+
+  @@index([projectId])
+  @@index([packageNumber])
+  @@index([status])
+}
+
+model ShopDrawingRevision {
+  id String @id @default(uuid())
+
+  drawingId String
+
+  submissionPackageId String?
+
+  revisionLabel String
+
+  revisionSequence Int
+
+  status WorkflowStatus @default(DRAFT)
+
+  submittedById String
+
+  submittedAt DateTime?
+
+  reviewedAt DateTime?
+
+  approvedAt DateTime?
+
+  consultantRemarks String?
+
+  internalRemarks String?
+
+  isCurrent Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deletedAt DateTime?
+
+  archivedAt DateTime?
+
+  drawing ShopDrawing @relation("DrawingRevisions", fields: [drawingId], references: [id])
+
+  submissionPackage SubmissionPackage? @relation(fields: [submissionPackageId], references: [id])
+
+  submittedBy User @relation("RevisionSubmittedBy", fields: [submittedById], references: [id])
+
+  currentForDrawing ShopDrawing? @relation("CurrentRevision")
+
+  files RevisionFile[]
+
+  comments DrawingComment[]
+
+  approvals DrawingApproval[]
+
+  workflowTransactions    WorkflowTransaction[]
+  engineeringActivityLogs EngineeringActivityLog[]
+
+  @@unique([drawingId, revisionSequence])
+  @@index([drawingId])
+  @@index([submissionPackageId])
+  @@index([status])
+  @@index([isCurrent])
+}
+
+model RevisionFile {
+  id String @id @default(uuid())
+
+  revisionId String
+
+  type RevisionFileType
+
+  // Which stage of the approval cycle this file represents:
+  // the file as submitted, the consultant's approved/stamped
+  // return, a subsequent revised copy, or a reference document.
+  purpose FileUploadPurpose @default(SUBMITTED)
+
+  isPrimary Boolean @default(false)
+
+  fileName String
+
+  originalName String
+
+  mimeType String
+
+  extension String
+
+  fileSize Int
+
+  storageKey String
+
+  storageProvider String
+
+  uploadedById String
+
+  createdAt DateTime @default(now())
+
+  deletedAt DateTime?
+
+  revision ShopDrawingRevision @relation(fields: [revisionId], references: [id])
+
+  uploadedBy User @relation("RevisionFileUploadedBy", fields: [uploadedById], references: [id])
+
+  @@index([revisionId])
+  @@index([type])
+  @@index([isPrimary])
+}
+
+model DrawingApproval {
+  id String @id @default(uuid())
+
+  drawingId String
+
+  revisionId String
+
+  reviewerId String
+
+  decision ApprovalDecision @default(PENDING)
+
+  remarks String?
+
+  decidedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  deletedAt DateTime?
+
+  drawing ShopDrawing @relation(fields: [drawingId], references: [id])
+
+  revision ShopDrawingRevision @relation(fields: [revisionId], references: [id])
+
+  reviewer User @relation("ApprovalReviewer", fields: [reviewerId], references: [id])
+
+  @@index([drawingId])
+  @@index([revisionId])
+  @@index([reviewerId])
+  @@index([decision])
+}
+
+model DrawingComment {
+  id String @id @default(uuid())
+
+  drawingId String
+
+  revisionId String
+
+  userId String
+
+  content String
+
+  isInternal Boolean @default(true)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deletedAt DateTime?
+
+  drawing ShopDrawing @relation(fields: [drawingId], references: [id])
+
+  revision ShopDrawingRevision @relation(fields: [revisionId], references: [id])
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([drawingId])
+  @@index([revisionId])
+  @@index([userId])
+}
+
+model WorkflowTransaction {
+  id String @id @default(uuid())
+
+  drawingId String
+
+  revisionId String
+
+  fromStatus WorkflowStatus?
+
+  toStatus WorkflowStatus
+
+  action WorkflowAction
+
+  remarks String?
+
+  actedById String
+
+  createdAt DateTime @default(now())
+
+  drawing ShopDrawing @relation(fields: [drawingId], references: [id])
+
+  revision ShopDrawingRevision @relation(fields: [revisionId], references: [id])
+
+  @@index([drawingId])
+  @@index([revisionId])
+  @@index([action])
+  @@index([toStatus])
+}
+
+model EngineeringActivityLog {
+  id String @id @default(uuid())
+
+  projectId String
+
+  drawingId String?
+
+  revisionId String?
+
+  userId String
+
+  action EngineeringActivityAction
+
+  description String
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  drawing ShopDrawing? @relation(fields: [drawingId], references: [id])
+
+  revision ShopDrawingRevision? @relation(fields: [revisionId], references: [id])
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([projectId])
+  @@index([drawingId])
+  @@index([revisionId])
+  @@index([userId])
+  @@index([action])
+}
+
+model MaterialInspectionRequest {
+  id String @id @default(uuid())
+
+  projectId String
+
+  requestNumber String
+
+  title String
+
+  description String?
+
+  discipline Discipline?
+
+  status MIRStatus @default(PENDING_INSPECTION)
+
+  scheduledDate DateTime?
+
+  inspectedAt DateTime?
+
+  remarks String?
+
+  requestedById String
+
+  inspectedById String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  requestedBy User @relation("MIRRequestedBy", fields: [requestedById], references: [id])
+
+  inspectedBy User? @relation("MIRInspectedBy", fields: [inspectedById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model WorkInspectionRequest {
+  id String @id @default(uuid())
+
+  projectId String
+
+  requestNumber String
+
+  title String
+
+  description String?
+
+  discipline Discipline?
+
+  status WIRStatus @default(REQUESTED)
+
+  scheduledDate DateTime?
+
+  inspectedAt DateTime?
+
+  remarks String?
+
+  requestedById String
+
+  inspectedById String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  requestedBy User @relation("WIRRequestedBy", fields: [requestedById], references: [id])
+
+  inspectedBy User? @relation("WIRInspectedBy", fields: [inspectedById], references: [id])
+
+  files DocumentFile[]
+
+  qualityChecklists QualityChecklist[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+// A living plan defining what needs inspecting on a scope of
+// work, when, and to what standard — Hold Points, Witness Points,
+// reviews and surveillance checks. WIRs are raised against the
+// points it lists as work reaches them.
+model InspectionTestPlan {
+  id String @id @default(uuid())
+
+  projectId String
+
+  itpNumber String
+
+  title String
+
+  description String?
+
+  discipline Discipline?
+
+  status ItpStatus @default(DRAFT)
+
+  // Array of { sequence, activity, pointType, referenceStandard,
+  // responsibleParty, status, remarks }
+  items Json
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+// A defect or deviation from spec found during inspection, with
+// its corrective action tracked through to closure.
+model NonConformanceReport {
+  id String @id @default(uuid())
+
+  projectId String
+
+  ncrNumber String
+
+  title String
+
+  description String
+
+  location String?
+
+  discipline Discipline?
+
+  severity NcrSeverity @default(MINOR)
+
+  status NcrStatus @default(OPEN)
+
+  correctiveAction String?
+
+  raisedById String
+
+  assignedToId String?
+
+  targetCloseDate DateTime?
+
+  closedAt DateTime?
+
+  closedById String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  raisedBy User @relation("NCRRaisedBy", fields: [raisedById], references: [id])
+
+  assignedTo User? @relation("NCRAssignedTo", fields: [assignedToId], references: [id])
+
+  closedBy User? @relation("NCRClosedBy", fields: [closedById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+// A snag to fix before handover of a work area.
+model PunchListItem {
+  id String @id @default(uuid())
+
+  projectId String
+
+  itemNumber String
+
+  title String
+
+  description String?
+
+  location String?
+
+  priority PunchItemPriority @default(MEDIUM)
+
+  status PunchItemStatus @default(OPEN)
+
+  raisedById String
+
+  assignedToId String?
+
+  dueDate DateTime?
+
+  resolvedAt DateTime?
+
+  closedById String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  raisedBy User @relation("PunchRaisedBy", fields: [raisedById], references: [id])
+
+  assignedTo User? @relation("PunchAssignedTo", fields: [assignedToId], references: [id])
+
+  closedBy User? @relation("PunchClosedBy", fields: [closedById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+// A standard pass/fail checklist for a repeated work element
+// (concrete pour, conduit run, etc.), optionally tied to the WIR
+// that requested it.
+model QualityChecklist {
+  id String @id @default(uuid())
+
+  projectId String
+
+  checklistNumber String
+
+  title String
+
+  discipline Discipline?
+
+  wirId String?
+
+  status ChecklistStatus @default(DRAFT)
+
+  // Array of { sequence, description, result, remarks }
+  items Json
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  wir WorkInspectionRequest? @relation(fields: [wirId], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model Supplier {
+  id String @id @default(uuid())
+
+  name String
+
+  contactPerson String?
+
+  email String?
+
+  phone String?
+
+  // Coarse discipline this vendor serves — kept for RFQ-recipient
+  // filtering. `specialization` below carries their actual trade in
+  // free text (e.g. "توريد حديد تسليح"), which the fixed discipline
+  // list can't express precisely enough.
+  category DocumentCategory?
+
+  // Contractor (bids on works) vs Supplier (supplies materials) —
+  // each with its own trade/specialization text.
+  supplierType SupplierType?
+
+  specialization String?
+
+  address String?
+
+  // Vendor-database fields — kept as plain values here (fast to
+  // read/search) in addition to the certificate scans themselves,
+  // which are uploaded as DocumentFile rows tagged with a matching
+  // `supplierDocumentType`.
+  commercialRegistrationNumber String?
+
+  vatNumber String?
+
+  nationalAddress String?
+
+  iban String?
+
+  notes String?
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  quotations Quotation[]
+
+  purchaseOrders PurchaseOrder[]
+
+  files DocumentFile[]
+
+  @@index([isActive])
+}
+
+model ProcurementRequest {
+  id String @id @default(uuid())
+
+  projectId String
+
+  requestNumber String
+
+  title String
+
+  description String?
+
+  category DocumentCategory?
+
+  quantity Float?
+
+  unit String?
+
+  estimatedValue Float?
+
+  neededByDate DateTime?
+
+  status ProcurementRequestStatus @default(DRAFT)
+
+  requestedById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  requestedBy User @relation(fields: [requestedById], references: [id])
+
+  rfqs RFQ[]
+
+  purchaseOrders PurchaseOrder[]
+
+  // The materials being requested — usually bulk loaded from an
+  // uploaded Excel sheet so a professional PDF can be generated
+  // straight off the base request (before any specific RFQ/supplier
+  // is even chosen), listing every item rather than just the single
+  // title/quantity on the request itself.
+  lineItems ProcurementRequestLineItem[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+// One requested material/item on a procurement request. Typically
+// imported in bulk from an Excel sheet — re-importing replaces the
+// full set rather than appending, so the sheet stays the single
+// source of truth for what's being requested.
+model ProcurementRequestLineItem {
+  id String @id @default(uuid())
+
+  procurementRequestId String
+
+  itemNumber String?
+
+  description String
+
+  unit String?
+
+  quantity Float?
+
+  notes String?
+
+  sortOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  procurementRequest ProcurementRequest @relation(fields: [procurementRequestId], references: [id], onDelete: Cascade)
+
+  @@index([procurementRequestId])
+}
+
+model RFQ {
+  id String @id @default(uuid())
+
+  procurementRequestId String
+
+  rfqNumber String
+
+  dueDate DateTime?
+
+  status RFQStatus @default(DRAFT)
+
+  notes String?
+
+  sentById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  procurementRequest ProcurementRequest @relation(fields: [procurementRequestId], references: [id])
+
+  sentBy User @relation(fields: [sentById], references: [id])
+
+  quotations Quotation[]
+
+  @@index([procurementRequestId])
+}
+
+// A price quotation received from a supplier for one or more
+// materials/items. Originally tied 1:1 to an RFQ (one supplier
+// invited, one price recorded); now also usable standalone —
+// logged straight against a supplier the moment a quote comes in,
+// without running the full Request → RFQ cycle — so this table can
+// serve as a running database of every material ever quoted, not
+// just the ones that went through formal tendering.
+model Quotation {
+  id String @id @default(uuid())
+
+  projectId String
+
+  // Set when this quotation was received in response to a formal
+  // RFQ; null for a quotation logged directly for speed.
+  rfqId String?
+
+  supplierId String
+
+  // The supplier's own reference number and the date printed on
+  // their quotation document — distinct from `createdAt`, which is
+  // just when it was entered into the system.
+  quotationNumber String?
+
+  quotationDate DateTime?
+
+  // Legacy single-price fields — still used when a quotation has no
+  // broken-down line items (a simple one-line RFQ reply). Once
+  // `lineItems` exist, `totalPrice` is kept in sync as their sum.
+  unitPrice Float?
+
+  totalPrice Float?
+
+  deliveryDays Int?
+
+  validUntil DateTime?
+
+  status QuotationStatus @default(PENDING)
+
+  notes String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  rfq RFQ? @relation(fields: [rfqId], references: [id])
+
+  supplier Supplier @relation(fields: [supplierId], references: [id])
+
+  purchaseOrder PurchaseOrder?
+
+  lineItems QuotationLineItem[]
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([rfqId])
+  @@index([supplierId])
+}
+
+// One priced material/item within a Quotation. A single supplier
+// quotation PDF often covers many different materials at once —
+// this is what makes the Quotation table a real per-material price
+// database rather than a single lump price per supplier response.
+model QuotationLineItem {
+  id String @id @default(uuid())
+
+  quotationId String
+
+  description String
+
+  unit String?
+
+  quantity Float?
+
+  unitPrice Float?
+
+  totalPrice Float?
+
+  category DocumentCategory?
+
+  notes String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@index([quotationId])
+}
+
+model PurchaseOrder {
+  id String @id @default(uuid())
+
+  projectId String
+
+  procurementRequestId String?
+
+  quotationId String? @unique
+
+  poNumber String
+
+  supplierId String
+
+  totalAmount Float
+
+  issueDate DateTime?
+
+  expectedDeliveryDate DateTime?
+
+  actualDeliveryDate DateTime?
+
+  status PurchaseOrderStatus @default(DRAFT)
+
+  notes String?
+
+  budgetLineId String?
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  procurementRequest ProcurementRequest? @relation(fields: [procurementRequestId], references: [id])
+
+  quotation Quotation? @relation(fields: [quotationId], references: [id])
+
+  supplier Supplier @relation(fields: [supplierId], references: [id])
+
+  budgetLine BudgetLine? @relation(fields: [budgetLineId], references: [id])
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+  @@index([budgetLineId])
+}
+
+model Milestone {
+  id String @id @default(uuid())
+
+  projectId String
+
+  title String
+
+  description String?
+
+  plannedDate DateTime
+
+  actualDate DateTime?
+
+  status MilestoneStatus @default(NOT_STARTED)
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model BudgetLine {
+  id String @id @default(uuid())
+
+  projectId String
+
+  costClassification CostClassification
+
+  // DIRECT: the priced Bill of Quantities item this cost is charged against
+  boqItemId String?
+
+  // INDIRECT: which site-overhead bucket (salaries, accommodation, fuel...)
+  indirectCategory IndirectCostCategory?
+
+  // HEAD_OFFICE: which G&A / head-office overhead bucket
+  headOfficeCategory HeadOfficeCostCategory?
+
+  description String
+
+  budgetedAmount Float
+
+  actualAmount Float @default(0)
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  boqItem BoqItem? @relation(fields: [boqItemId], references: [id])
+
+  purchaseOrders PurchaseOrder[]
+
+  @@index([projectId])
+  @@index([costClassification])
+  @@index([boqItemId])
+}
+
+// The priced Bill of Quantities — the single source of truth for
+// contract quantities/rates and, once site work starts, the
+// executed quantity against each item (updated monthly). Direct
+// costs are charged straight to a line here, and the executed
+// quantity feeds the project's physical progress / productivity.
+model BoqItem {
+  id String @id @default(uuid())
+
+  projectId String
+
+  itemNumber String
+
+  // General location — station / site this instance of the item
+  // belongs to (e.g. "Lifting Station 26"). The same CSI item
+  // number legitimately repeats across locations — the tuple
+  // (itemNumber, location, subLocation) is what's actually unique,
+  // not the item number alone. Left as "" for single-location
+  // projects.
+  location String @default("")
+
+  // Sub-location — a finer subdivision within the general location
+  // (e.g. "Valve Chamber", "Dry Well" within a given station).
+  // Usually only set on real priced line items, left blank on
+  // section headers.
+  subLocation String @default("")
+
+  description String
+
+  unit String
+
+  contractQuantity Float
+
+  unitPrice Float
+
+  totalPrice Float
+
+  executedQuantity Float @default(0)
+
+  executedValue Float @default(0)
+
+  category DocumentCategory?
+
+  // A section/discipline divider row from the source BOQ (e.g.
+  // "SECTION A: CIVIL WORKS") — carries a description for context
+  // but no real quantity, price or executed value of its own, and
+  // is excluded from all cost/progress totals.
+  isSectionHeader Boolean @default(false)
+
+  // Preserves the row's original position in the source sheet so
+  // section headers stay attached to the items under them instead
+  // of sorting to wherever their (often blank) item number would
+  // otherwise land.
+  sortOrder Int @default(0)
+
+  createdById String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  budgetLines BudgetLine[]
+
+  @@unique([projectId, itemNumber, location, subLocation])
+  @@index([projectId])
+}
+
+model RFI {
+  id String @id @default(uuid())
+
+  projectId String
+
+  rfiNumber String
+
+  subject String
+
+  question String
+
+  status RFIStatus @default(OPEN)
+
+  priority TaskPriority @default(MEDIUM)
+
+  answer String?
+
+  dueDate DateTime?
+
+  answeredAt DateTime?
+
+  askedById String
+
+  answeredById String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  askedBy User @relation("RFIAskedBy", fields: [askedById], references: [id])
+
+  answeredBy User? @relation("RFIAnsweredBy", fields: [answeredById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model MethodStatement {
+  id String @id @default(uuid())
+
+  projectId String
+
+  documentNumber String
+
+  title String
+
+  description String?
+
+  status WorkflowStatus @default(DRAFT)
+
+  remarks String?
+
+  submittedById String
+
+  reviewedById String?
+
+  reviewedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  submittedBy User @relation("MSSubmittedBy", fields: [submittedById], references: [id])
+
+  reviewedBy User? @relation("MSReviewedBy", fields: [reviewedById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model DesignCalculation {
+  id String @id @default(uuid())
+
+  projectId String
+
+  documentNumber String
+
+  title String
+
+  description String?
+
+  discipline Discipline?
+
+  status WorkflowStatus @default(DRAFT)
+
+  remarks String?
+
+  submittedById String
+
+  reviewedById String?
+
+  reviewedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  submittedBy User @relation("DCSubmittedBy", fields: [submittedById], references: [id])
+
+  reviewedBy User? @relation("DCReviewedBy", fields: [reviewedById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model MaterialSubmittal {
+  id String @id @default(uuid())
+
+  projectId String
+
+  materialNumber String
+
+  title String
+
+  description String?
+
+  manufacturer String?
+
+  status WorkflowStatus @default(DRAFT)
+
+  remarks String?
+
+  submittedById String
+
+  reviewedById String?
+
+  reviewedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  submittedBy User @relation("MATSubmittedBy", fields: [submittedById], references: [id])
+
+  reviewedBy User? @relation("MATReviewedBy", fields: [reviewedById], references: [id])
+
+  files DocumentFile[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+// A single reusable file-attachment model shared by every kind of
+// technical submission or request across the app (RFIs, method
+// statements, design calculations, material submittals, inspection
+// requests, and procurement documents). Exactly one of the FK
+// columns below is set per row, tying the file to its owning record.
+// `purpose` records which stage of that record's life the file
+// belongs to (as submitted, the reviewer's approved/stamped return,
+// a later revision, or a supporting reference).
+model DocumentFile {
+  id String @id @default(uuid())
+
+  purpose FileUploadPurpose @default(SUBMITTED)
+
+  fileName String
+
+  originalName String
+
+  mimeType String
+
+  filePath String
+
+  fileSize Int
+
+  uploadedById String
+
+  createdAt DateTime @default(now())
+
+  uploadedBy User @relation(fields: [uploadedById], references: [id])
+
+  rfiId String?
+  rfi   RFI?    @relation(fields: [rfiId], references: [id])
+
+  methodStatementId String?
+  methodStatement   MethodStatement? @relation(fields: [methodStatementId], references: [id])
+
+  designCalculationId String?
+  designCalculation   DesignCalculation? @relation(fields: [designCalculationId], references: [id])
+
+  materialSubmittalId String?
+  materialSubmittal   MaterialSubmittal? @relation(fields: [materialSubmittalId], references: [id])
+
+  materialInspectionRequestId String?
+  materialInspectionRequest   MaterialInspectionRequest? @relation(fields: [materialInspectionRequestId], references: [id])
+
+  workInspectionRequestId String?
+  workInspectionRequest   WorkInspectionRequest? @relation(fields: [workInspectionRequestId], references: [id])
+
+  supplierId String?
+  supplier   Supplier? @relation(fields: [supplierId], references: [id])
+
+  // Only meaningful when `supplierId` is set — which of the
+  // supplier's standing documents (commercial registration, VAT
+  // certificate, national address, IBAN) this file is.
+  supplierDocumentType SupplierDocumentType?
+
+  quotationId String?
+  quotation   Quotation? @relation(fields: [quotationId], references: [id])
+
+  purchaseOrderId String?
+  purchaseOrder   PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id])
+
+  inspectionTestPlanId String?
+  inspectionTestPlan   InspectionTestPlan? @relation(fields: [inspectionTestPlanId], references: [id])
+
+  ncrId String?
+  ncr   NonConformanceReport? @relation(fields: [ncrId], references: [id])
+
+  punchListItemId String?
+  punchListItem   PunchListItem? @relation(fields: [punchListItemId], references: [id])
+
+  qualityChecklistId String?
+  qualityChecklist   QualityChecklist? @relation(fields: [qualityChecklistId], references: [id])
+
+  @@index([rfiId])
+  @@index([methodStatementId])
+  @@index([designCalculationId])
+  @@index([materialSubmittalId])
+  @@index([materialInspectionRequestId])
+  @@index([workInspectionRequestId])
+  @@index([supplierId])
+  @@index([quotationId])
+  @@index([purchaseOrderId])
+  @@index([inspectionTestPlanId])
+  @@index([ncrId])
+  @@index([punchListItemId])
+  @@index([qualityChecklistId])
 }
