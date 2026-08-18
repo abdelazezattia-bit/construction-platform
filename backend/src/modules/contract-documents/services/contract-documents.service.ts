@@ -1,11 +1,25 @@
 import {
+  BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../../../prisma/prisma.service';
 
+import { Prisma } from '@prisma/client';
+
 import { CreateContractDocumentDto } from '../dto/create-contract-document.dto';
+
+const SAFE_USER_SELECT = {
+  id: true,
+  fullName: true,
+  email: true,
+  role: true,
+  jobTitle: true,
+  department: true,
+  avatar: true,
+  isActive: true,
+} satisfies Prisma.UserSelect;
 
 @Injectable()
 export class ContractDocumentsService {
@@ -30,6 +44,15 @@ export class ContractDocumentsService {
     if (!project) {
       throw new NotFoundException(
         'Project not found',
+      );
+    }
+
+    if (
+      !createContractDocumentDto.fileName ||
+      !createContractDocumentDto.filePath
+    ) {
+      throw new BadRequestException(
+        'File upload is required',
       );
     }
 
@@ -72,7 +95,9 @@ export class ContractDocumentsService {
       },
 
       include: {
-        createdBy: true,
+        createdBy: {
+          select: SAFE_USER_SELECT,
+        },
 
         project: true,
       },
@@ -96,6 +121,15 @@ export class ContractDocumentsService {
     if (!originalDocument) {
       throw new NotFoundException(
         'Original document not found',
+      );
+    }
+
+    if (
+      !createContractDocumentDto.fileName ||
+      !createContractDocumentDto.filePath
+    ) {
+      throw new BadRequestException(
+        'File upload is required',
       );
     }
 
@@ -172,7 +206,9 @@ export class ContractDocumentsService {
       },
 
       include: {
-        createdBy: true,
+        createdBy: {
+          select: SAFE_USER_SELECT,
+        },
 
         project: true,
 
@@ -191,7 +227,9 @@ export class ContractDocumentsService {
         },
 
         include: {
-          createdBy: true,
+          createdBy: {
+          select: SAFE_USER_SELECT,
+        },
         },
 
         orderBy: {
@@ -263,7 +301,9 @@ export class ContractDocumentsService {
       },
 
       include: {
-        createdBy: true,
+        createdBy: {
+          select: SAFE_USER_SELECT,
+        },
       },
 
       orderBy: {

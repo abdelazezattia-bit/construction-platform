@@ -7,7 +7,10 @@ import {
 
 import { Reflector } from '@nestjs/core';
 
-import { ProjectRole } from '@prisma/client';
+import {
+  ProjectRole,
+  UserRole,
+} from '@prisma/client';
 
 import { PROJECT_ROLES_KEY } from '../decorators/project-roles.decorator';
 
@@ -38,6 +41,14 @@ export class ProjectRolesGuard
     const request = context
       .switchToHttp()
       .getRequest();
+
+    // A platform admin with no explicit membership on this project
+    // was already let through by ProjectMemberGuard for that exact
+    // reason — don't turn around and block them here for lacking
+    // the membership record this check would otherwise require.
+    if (request.user?.role === UserRole.ADMIN) {
+      return true;
+    }
 
     const membership =
       request.projectMembership;

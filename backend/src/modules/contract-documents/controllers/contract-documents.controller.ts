@@ -60,6 +60,7 @@ export class ContractDocumentsController {
   @ProjectRoles(
     ProjectRole.PROJECT_MANAGER,
     ProjectRole.TECHNICAL_OFFICE,
+    ProjectRole.CONTRACTS,
   )
   @Post()
   @UseInterceptors(
@@ -80,8 +81,11 @@ export class ContractDocumentsController {
         },
       }),
 
+      // Scanned, multi-page contracts routinely land north of
+      // 10MB — 25MB gives real-world signed contracts room without
+      // opening the door to arbitrarily large uploads.
       limits: {
-        fileSize: 10 * 1024 * 1024,
+        fileSize: 25 * 1024 * 1024,
       },
 
       fileFilter: (_req, file, callback) => {
@@ -136,6 +140,7 @@ export class ContractDocumentsController {
   @ProjectRoles(
     ProjectRole.PROJECT_MANAGER,
     ProjectRole.TECHNICAL_OFFICE,
+    ProjectRole.CONTRACTS,
   )
   @Post(':documentId/new-version')
   @UseInterceptors(
@@ -157,7 +162,7 @@ export class ContractDocumentsController {
       }),
 
       limits: {
-        fileSize: 10 * 1024 * 1024,
+        fileSize: 25 * 1024 * 1024,
       },
 
       fileFilter: (_req, file, callback) => {

@@ -1,5 +1,6 @@
 import {
   IsDateString,
+  IsNumber,
   IsOptional,
   IsString,
 } from 'class-validator';
@@ -21,4 +22,24 @@ export class CreateProjectDto {
   @IsOptional()
   @IsDateString()
   endDate?: string;
+
+  @IsOptional()
+  @IsNumber()
+  contractValue?: number;
+
+  @IsOptional()
+  @IsString()
+  location?: string;
+
+  @IsOptional()
+  @IsString()
+  ownerName?: string;
+
+  @IsOptional()
+  @IsString()
+  consultantName?: string;
+
+  @IsOptional()
+  @IsString()
+  mainContractorName?: string;
 }
